@@ -76,13 +76,13 @@ def index(path, extensions):
 
     if result.success:
         data = result.data
-        click.echo(f"\n✓ Indexing complete!")
+        click.echo(f"\n[OK] Indexing complete!")
         click.echo(f"  Files indexed: {data['files_indexed']}")
         click.echo(f"  Chunks indexed: {data['chunks_indexed']}")
         if data["errors"]:
             click.echo(f"  Errors: {len(data['errors'])}")
     else:
-        click.echo(f"✗ Error: {result.error}", err=True)
+        click.echo(f"[ERROR] {result.error}", err=True)
         sys.exit(1)
 
 
@@ -108,7 +108,7 @@ def ask(question, top_k):
             for i, src in enumerate(data["sources"], 1):
                 click.echo(f"  {i}. {src['file']}:{src['line']}")
     else:
-        click.echo(f"✗ Error: {result.error}", err=True)
+        click.echo(f"[ERROR] Error: {result.error}", err=True)
         sys.exit(1)
 
 
@@ -129,7 +129,7 @@ def task_add(name, command, schedule, description):
 
     result = scheduler.add_task(name, command, schedule, description)
 
-    click.echo(f"✓ Task '{name}' added successfully")
+    click.echo(f"[OK] Task '{name}' added successfully")
     click.echo(f"  Command: {command}")
     click.echo(f"  Schedule: {schedule}")
 
@@ -167,11 +167,11 @@ def task_run(name):
     result = scheduler.run_task(name)
 
     if result.get("success"):
-        click.echo(f"✓ Task completed successfully")
+        click.echo(f"[OK] Task completed successfully")
         if result.get("output"):
             click.echo(f"\nOutput:\n{result['output']}")
     else:
-        click.echo(f"✗ Task failed: {result.get('error', result.get('status', 'unknown'))}", err=True)
+        click.echo(f"[ERROR] Task failed: {result.get('error', result.get('status', 'unknown'))}", err=True)
 
 
 @task.command("delete")
@@ -181,9 +181,9 @@ def task_delete(name):
     _, scheduler = get_orchestrator()
 
     if scheduler.delete_task(name):
-        click.echo(f"✓ Task '{name}' deleted")
+        click.echo(f"[OK] Task '{name}' deleted")
     else:
-        click.echo(f"✗ Task '{name}' not found", err=True)
+        click.echo(f"[ERROR] Task '{name}' not found", err=True)
 
 
 @cli.command()
@@ -216,7 +216,7 @@ def start():
         return
 
     scheduler.start()
-    click.echo("✓ Jarvis started in background")
+    click.echo("[OK] Jarvis started in background")
 
 
 @cli.command()
@@ -229,7 +229,7 @@ def stop():
         return
 
     scheduler.stop()
-    click.echo("✓ Jarvis stopped")
+    click.echo("[OK] Jarvis stopped")
 
 
 if __name__ == "__main__":

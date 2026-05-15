@@ -113,15 +113,29 @@ class MemoryStore:
 
     def search_fts(self, query: str, limit: int = 10) -> List[Dict[str, Any]]:
         """Full-text search on indexed chunks."""
+        # Format FTS5 query - escape quotes and special chars, add wildcards
+        fts_query = query.replace('"', '""')
+        # Remove or escape special FTS5 characters that cause syntax errors
+        for char in ['?', '-', '+', ':', '^', '(', ')', '{', '}', '[', ']']:
+            fts_query = fts_query.replace(char, ' ')
+        fts_query = ' '.join(fts_query.split())  # normalize whitespace
+        if fts_query and not any(op in fts_query for op in ['*', '"', '(', ')']):
+            fts_query = fts_query.replace(' ', '* ') + '*'
+
+        if not fts_query:
+            return []
+
         with self._cursor() as cursor:
-            cursor.execute("""
-                SELECT id, file_path, chunk_text, start_line, end_line
-                FROM file_chunks_fts
-                WHERE file_chunks_fts MATCH ?
-                ORDER BY rank
-                LIMIT ?
-            """, (query, limit))
-            return [dict(row) for row in cursor.fetchall()]
+            sql = f'SELECT rowid, file_path, chunk_text FROM file_chunks_fts WHERE file_chunks_fts MATCH "{fts_query}" ORDER BY rank LIMIT {limit}'
+            cursor.execute(sql)
+            results = []
+            for row in cursor.fetchall():
+                results.append({
+                    "id": row[0],
+                    "file_path": row[1],
+                    "chunk_text": row[2],
+                })
+            return results
 
     def get_chunks_by_file(self, file_path: str) -> List[Dict[str, Any]]:
         """Get all chunks for a specific file."""

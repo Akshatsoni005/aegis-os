@@ -14,7 +14,7 @@ class Config:
         "index": {
             "max_file_size_mb": 5,
             "skip_dirs": [".git", "__pycache__", "node_modules", ".venv", "venv", ".idea", ".vscode"],
-            "extensions": [".py", ".md", ".js", ".ts", ".jsx", ".tsx", ".json", ".yaml", ".yml", ".txt"],
+            "extensions": [".py", ".md", ".js", ".ts", ".jsx", ".tsx", ".json", ".yaml", ".yml", ".txt", ".rst", ".html", ".css", ".scss", ".java", ".c", ".cpp", ".h", ".go", ".rs", ".sql", ".sh", ".bat", ".ps1"],
             "chunk_size": 1000,
             "chunk_overlap": 200,
         },
