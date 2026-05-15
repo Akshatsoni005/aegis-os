@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    {
+      "name": "daily-backup",
+      "command": "echo 'Running backup...'",
+      "schedule": "cron:0 9 * * *",
+      "description": "Daily backup at 9am"
+    },
+    {
+      "name": "hourly-health",
+      "command": "python -c \"print('System healthy')\"",
+      "schedule": "hourly",
+      "description": "Hourly health check"
+    }
+  ]
+}
